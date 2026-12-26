@@ -19,13 +19,19 @@ function getRandomColor() {
     return colors[randomIndex];
 }
 
+let currentQuote = "";
+
 document.querySelector("#quoteButton").addEventListener("click", function() {
-    const quote = getRandomQuote();
-    document.querySelector("#quoteDisplay").textContent = quote;
+    currentQuote = getRandomQuote();
+    document.querySelector("#quoteDisplay").textContent = currentQuote;
 });
 
 document.querySelector("#searchInput").addEventListener("input", function() {
-    const searchTerm = this.value.toLowerCase();
+    const searchTerm = this.value.trim().toLowerCase();
+    if (!searchTerm) {
+        document.querySelector("#searchResult").textContent = "";
+        return;
+    }
     const result = quotes.find(quote => quote.toLowerCase().includes(searchTerm));
     document.querySelector("#searchResult").textContent = result || "No matching quotes found.";
 });
@@ -33,8 +39,7 @@ document.querySelector("#searchInput").addEventListener("input", function() {
 const favorites = [];
 
 document.querySelector("#saveButton").addEventListener("click", function() {
-    const currentQuote = document.querySelector("#quoteDisplay").textContent;
-    if (!favorites.includes(currentQuote)) {
+    if (currentQuote && !favorites.includes(currentQuote)) {
         favorites.push(currentQuote);
         const listItem = document.createElement("li");
         listItem.textContent = currentQuote;
@@ -43,6 +48,6 @@ document.querySelector("#saveButton").addEventListener("click", function() {
 });
 
 setInterval(() => {
-    const quote = getRandomQuote();
-    document.querySelector("#quoteDisplay").textContent = quote;
+    currentQuote = getRandomQuote();
+    document.querySelector("#quoteDisplay").textContent = currentQuote;
 }, 10000);
