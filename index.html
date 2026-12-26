@@ -10,16 +10,17 @@
 <body>
   <div class="container">
     <h1>Random Quote Generator</h1>
-    <div id="quoteDisplay" class="quote">
+    <div id="quoteDisplay" class="quote" role="status">
       Click the button to generate a quote!
     </div>
     <button id="quoteButton" class="btn">Generate Quote</button>
     <button id="saveButton" class="btn">Save Quote</button>
+    <label class="search-label" for="searchInput">Search quotes</label>
     <input type="text" id="searchInput" class="search" placeholder="Search for a word..." />
-    <div id="searchResult" class="quote"></div>
+    <div id="searchResult" class="quote" role="status"></div>
     <div id="favorites" class="favorites">
       <h2>Favorites</h2>
-      <ul id="favoritesList"></ul>
+      <ul id="favoritesList" aria-live="polite"></ul>
     </div>
   </div>
   <!-- External JavaScript file -->
