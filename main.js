@@ -12,13 +12,6 @@ function getRandomQuote() {
     return quotes[randomIndex];
 }
 
-const colors = ["#FF5733", "#33FF57", "#3357FF", "#FF33A1", "#A133FF"];
-
-function getRandomColor() {
-    const randomIndex = Math.floor(Math.random() * colors.length);
-    return colors[randomIndex];
-}
-
 let currentQuote = "";
 
 document.querySelector("#quoteButton").addEventListener("click", function() {
@@ -46,8 +39,3 @@ document.querySelector("#saveButton").addEventListener("click", function() {
         document.querySelector("#favoritesList").appendChild(listItem);
     }
 });
-
-setInterval(() => {
-    currentQuote = getRandomQuote();
-    document.querySelector("#quoteDisplay").textContent = currentQuote;
-}, 10000);
